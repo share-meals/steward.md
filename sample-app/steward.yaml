@@ -21,3 +21,7 @@ adapters:
 paths:
   journeys: ./journeys
   specs: ./cypress/e2e
+
+manual:
+  # Puts the data back before a person runs a manual journey.
+  reset: curl -fsS -X POST http://127.0.0.1:4321/dev/reset

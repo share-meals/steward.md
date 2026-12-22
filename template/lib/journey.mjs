@@ -20,6 +20,7 @@ export const LABELS = [
   'Title card',
   'Keywords',
   'Automated',
+  'Covers',
   'Runs on',
   'Starts as',
   'Starts at',
@@ -134,6 +135,11 @@ export function parseJourney(file) {
   const persona = /^`([^`]+)`(?:\s*\(([^)]+)\))?/.exec(value('Persona') ?? '');
   const isTutorial = /^yes$/i.test(value('Renders as tutorial') ?? '');
 
+  const covers = [...(value('Covers') ?? '').matchAll(/`([^`]+)`/g)].map((m) => m[1].trim());
+  if (header.has('Covers') && !covers.length) {
+    problems.push('**Covers** lists files or folders in backticks, like `src/check.js`');
+  }
+
   return {
     file,
     name: path.basename(file, '.md'),
@@ -148,6 +154,7 @@ export function parseJourney(file) {
     titleCard: value('Title card'),
     keywords: (value('Keywords') ?? '').split(',').map((k) => k.trim()).filter(Boolean),
     automated: !/^no$/i.test(value('Automated') ?? ''),
+    covers,
     runsOn: /^phone$/i.test(value('Runs on') ?? '') ? 'phone' : 'browser',
     startsAs: unquote(value('Starts as')),
     startsAt: unquote(value('Starts at')),

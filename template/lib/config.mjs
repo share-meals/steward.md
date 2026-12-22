@@ -18,8 +18,9 @@ const KNOWN = {
   titleCard: ['background', 'text', 'font', 'logo'],
   adapters: ['driver', 'recorder', 'voice', 'setup', 'publisher'],
   audiences: null,
-  paths: ['journeys', 'scenarios', 'specs', 'work', 'output'],
+  paths: ['journeys', 'scenarios', 'specs', 'manualRuns', 'work', 'output'],
   recording: ['typingDelayMs', 'pauseAfterClipMs', 'longestClipMs', 'reset'],
+  manual: ['reset', 'dueAfterDays'],
   publishing: ['keep', 'targets'],
 };
 
@@ -47,6 +48,7 @@ const DEFAULTS = {
     journeys: './journeys',
     scenarios: './journeys/data',
     specs: './cypress/e2e',
+    manualRuns: './journeys/manual-runs',
     work: './.steward/work',
     output: './.steward/output',
   },
@@ -56,6 +58,7 @@ const DEFAULTS = {
     longestClipMs: 35000,
     reset: 'each',
   },
+  manual: { reset: null, dueAfterDays: 90 },
   publishing: { keep: 3, targets: null },
 };
 
@@ -117,6 +120,13 @@ export function loadConfig(root = process.cwd()) {
   }
   if (!['each', 'group', 'never'].includes(config.recording.reset)) {
     problems.push('`recording.reset` is `each`, `group`, or `never`');
+  }
+  const { reset, dueAfterDays } = config.manual;
+  if (reset !== null && (typeof reset !== 'string' || !reset.trim())) {
+    problems.push('`manual.reset` is a command, such as `npm run reset-data`');
+  }
+  if (dueAfterDays !== 'never' && !(Number.isInteger(dueAfterDays) && dueAfterDays > 0)) {
+    problems.push('`manual.dueAfterDays` is a whole number of days, or `never`');
   }
 
   if (problems.length) {

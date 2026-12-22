@@ -20,21 +20,33 @@
  *   ERROR  the spec is missing, its `// N.` comments don't match the
  *          steps, or a step's code doesn't make the call its phrasing
  *          translates to
+ *   ERROR  a manual journey (**Automated:** no) that is also a tutorial,
+ *          takes a screenshot, still has a spec, or changes the screen
+ *          with no See: line to compare it to
+ *   ERROR  a manual journey with no **Covers** line, or one naming a
+ *          file that isn't there
  *   WARN   a See: line that points rather than describes
+ *   WARN   a manual result whose journey is gone
+ *   DUE    a manual journey a person needs to run again. It doesn't stop
+ *          everyday work; with --release, it's an error.
  *
  * Usage: node check.mjs            every journey
  *        node check.mjs 02 03      journeys whose names start with these
+ *        node check.mjs --release  the same, and no manual journey is due
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { loadConfig, ConfigError } from './lib/config.mjs';
 import { parseJourney, journeyFiles } from './lib/journey.mjs';
+import { readCovers, readResult, resultPath, strayResults, whyDue } from './lib/manual.mjs';
 import { matchStep, PHONE_ONLY } from './lib/vocabulary.mjs';
 import { GENERATED, stepComments, stripLineComments, readCall } from './lib/spec.mjs';
 
 const started = performance.now();
 const errors = [];
 const warnings = [];
+const due = [];
+let manual = 0;
 
 let config;
 try {
@@ -49,7 +61,14 @@ const journeysDir = config.resolve(config.paths.journeys);
 const specsDir = config.resolve(config.paths.specs);
 const rel = (p) => path.relative(process.cwd(), p);
 
-const wanted = process.argv.slice(2);
+const args = process.argv.slice(2);
+const release = args.includes('--release');
+const unknown = args.filter((a) => a.startsWith('--') && a !== '--release');
+if (unknown.length) {
+  console.error(`ERROR unknown option ${unknown.join(', ')}. The only one is --release.`);
+  process.exit(1);
+}
+const wanted = args.filter((a) => !a.startsWith('--'));
 const files = journeyFiles(journeysDir)
   .filter((f) => !wanted.length || wanted.some((w) => path.basename(f).startsWith(w)));
 
@@ -101,7 +120,10 @@ for (const file of files) {
     if (s.why && (!s.see || s.order.indexOf('why') < s.order.indexOf('see'))) {
       error(`step ${s.n}: a Why: line comes after a See: line, so the listener hears what it is first`);
     }
-    if (!j.isTutorial) return;
+    if (!j.automated && visual && !s.see) {
+      error(`step ${s.n} changes the screen, so a manual journey needs a See: line: it's what the person compares the screen to`);
+    }
+    if (!j.isTutorial || !j.automated) return;
     if ((visual || s.hasShot) && !s.see) {
       error(`step ${s.n} ${s.hasShot ? 'takes a screenshot' : 'changes the screen'}, so a tutorial needs a See: line describing it`);
     }
@@ -110,8 +132,33 @@ for (const file of files) {
     }
   });
 
+  // ---- manual journeys ----
+  if (j.automated && j.covers.length) {
+    error('**Covers** is for manual journeys: an automated one runs every time, so nothing goes out of date');
+  }
+  if (!j.automated) {
+    manual += 1;
+    if (j.isTutorial) error('a manual journey can\'t be a tutorial: the recording is the automated run');
+    const shots = j.steps.filter((s) => s.markers.length).map((s) => s.n);
+    if (shots.length) error(`step ${shots.join(', ')}: a manual journey takes no screenshots, so it has no markers`);
+    const spec = path.join(specsDir, `${j.name}.cy.js`);
+    if (existsSync(spec)) error(`it's marked **Automated:** no, and still has a spec at ${rel(spec)}. Delete one or the other.`);
+
+    if (!j.value('Covers')) {
+      error('a manual journey needs a **Covers** line: the files that, when they change, mean it should be run again');
+    }
+    const { missing } = readCovers(config, j);
+    if (missing.length) error(`**Covers** names ${missing.map((m) => `\`${m}\``).join(' and ')}, which isn't there`);
+    try {
+      const { reasons } = whyDue(config, j, readResult(config, j));
+      if (reasons.length) due.push(`${where}: ${reasons.join('; ')}`);
+    } catch (err) {
+      errors.push(`${rel(resultPath(config, j))}: can't be read: ${err.message}. Run the journey again to replace it.`);
+    }
+  }
+
   // ---- tutorials ----
-  if (j.isTutorial) {
+  if (j.isTutorial && j.automated) {
     if (!j.titleCard) error('a tutorial needs a **Title card**');
     if (!j.keywords.length) error('a tutorial needs **Keywords**');
     const lower = j.keywords.filter((k) => k !== k.toLowerCase());
@@ -183,11 +230,22 @@ for (const file of files) {
   });
 }
 
+if (!wanted.length) {
+  for (const file of strayResults(config, files.map(parseJourney))) {
+    warnings.push(`${rel(file)}: no manual journey has this name, so it can be deleted`);
+  }
+}
+
 for (const w of warnings) console.log(`WARN  ${w}`);
+for (const d of due) console.log(`DUE   ${d}`);
 for (const e of errors) console.log(`ERROR ${e}`);
 const ms = Math.round(performance.now() - started);
 const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 console.log(
   `\nChecked ${count(files.length, 'journey')} in ${ms} ms: ${count(errors.length, 'error')}, ${count(warnings.length, 'warning')}.`,
 );
-process.exit(errors.length ? 1 : 0);
+if (manual) {
+  console.log(`${count(files.length - manual, 'journey')} automated, ${manual} manual, ${due.length} due to be run by a person.`);
+}
+if (release && due.length) console.log('A release needs every manual journey to have a pass that still counts.');
+process.exit(errors.length || (release && due.length) ? 1 : 0);

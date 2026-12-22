@@ -10,6 +10,7 @@
     "start": "node server.mjs",
     "journeys:check": "node ../template/check.mjs",
     "journeys:specs": "node ../template/translate.mjs",
+    "journeys:manual": "node ../template/manual.mjs",
     "tutorials": "node ../template/build.mjs",
     "tutorials:voice": "node ../template/voice.mjs",
     "tutorials:record": "node ../template/record.mjs",
