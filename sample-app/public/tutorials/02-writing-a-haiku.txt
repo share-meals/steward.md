@@ -1,0 +1,15 @@
+Writing a haiku
+
+Tap New Haiku, at the top of your list. The New haiku screen, with three empty lines. Under each is a syllable count that starts at zero.
+
+Type your first line. The first line reads "rain on the tin roof", and the count underneath says 5 of 5 syllables.
+
+Type your second line, in the field underneath. The second line's count says 7 of 7 syllables.
+
+Type your third line. The third line's count says 5 of 5 syllables.
+
+Tap Check 5-7-5, under the three lines. A green box under the button says "This follows 5-7-5." Check counts all three lines at once, so you know the whole haiku fits before you save it.
+
+Choose a season from the list under Season. The Season picker now reads Summer. Haiku traditionally mark the season, and your list can show one season at a time.
+
+Tap Save. Your new haiku on a screen of its own, in large type. Under it are a 5-7-5 badge, the word Summer, and Edit and Share buttons.

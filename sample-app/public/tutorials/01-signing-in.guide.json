@@ -1,0 +1,54 @@
+{
+  "journey": "01-signing-in",
+  "title": "Signing in to Haiku Organizer",
+  "steps": [
+    {
+      "step": 1,
+      "do": "Open Haiku Organizer.",
+      "see": "The sign-in screen, with a field for your email, a field for your password, and a Sign In button underneath.",
+      "why": null,
+      "picture": "01-signing-in.guide/01-signing-in-0.jpg",
+      "at": 12684
+    },
+    {
+      "step": 2,
+      "do": "Type your email address into the first field.",
+      "see": "Your email address appears in the Email field.",
+      "why": null,
+      "picture": "01-signing-in.guide/01-signing-in-1.jpg",
+      "at": 22385
+    },
+    {
+      "step": 3,
+      "do": "Type your password into the field underneath.",
+      "see": "The password field fills with dots, one for each character you type.",
+      "why": "Your password never shows on screen, so nobody looking over your shoulder can read it.",
+      "picture": "01-signing-in.guide/01-signing-in-2.jpg",
+      "at": 41961
+    },
+    {
+      "step": 4,
+      "do": "Tap Sign In, under the two fields.",
+      "see": null,
+      "why": null,
+      "picture": null,
+      "at": null
+    },
+    {
+      "step": 4,
+      "do": null,
+      "see": "The Your haikus screen opens, with a New Haiku button beside its heading and a picker for which season to show.",
+      "why": null,
+      "picture": "01-signing-in.guide/01-signing-in-4.jpg",
+      "at": 49402
+    },
+    {
+      "step": 5,
+      "do": null,
+      "see": "Five haikus in a list, newest first. Each shows its first line, a badge saying whether it follows 5-7-5, and its season.",
+      "why": "This is where you land every time you sign in.",
+      "picture": null,
+      "at": null
+    }
+  ]
+}

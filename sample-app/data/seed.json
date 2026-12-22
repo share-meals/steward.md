@@ -1,0 +1,81 @@
+{
+  "users": [
+    {
+      "email": "poet@example.com",
+      "name": "Mika",
+      "password": "five-seven-five"
+    }
+  ],
+  "haikus": [
+    {
+      "id": "h-kettle",
+      "owner": "poet@example.com",
+      "lines": [
+        "morning kettle sings",
+        "steam curls past the window glass",
+        "the cat claims my chair"
+      ],
+      "season": "winter",
+      "shareId": "kettle01",
+      "pastShareIds": [],
+      "createdAt": "2026-01-14T07:30:00.000Z",
+      "updatedAt": "2026-01-14T07:30:00.000Z"
+    },
+    {
+      "id": "h-puddles",
+      "owner": "poet@example.com",
+      "lines": [
+        "first warm afternoon",
+        "the bike tires remember roads",
+        "puddles hold the sky"
+      ],
+      "season": "spring",
+      "shareId": null,
+      "pastShareIds": [],
+      "createdAt": "2026-04-02T16:05:00.000Z",
+      "updatedAt": "2026-04-02T16:05:00.000Z"
+    },
+    {
+      "id": "h-lowtide",
+      "owner": "poet@example.com",
+      "lines": [
+        "low tide at sunset",
+        "a gull argues with the wind",
+        "and loses again"
+      ],
+      "season": "summer",
+      "shareId": null,
+      "pastShareIds": [],
+      "createdAt": "2026-07-21T19:40:00.000Z",
+      "updatedAt": "2026-07-21T19:40:00.000Z"
+    },
+    {
+      "id": "h-garden",
+      "owner": "poet@example.com",
+      "lines": [
+        "the quiet garden waits",
+        "snow settles on the lantern",
+        "and nothing else moves"
+      ],
+      "season": "winter",
+      "shareId": null,
+      "pastShareIds": [],
+      "createdAt": "2026-12-03T08:15:00.000Z",
+      "updatedAt": "2026-12-03T08:15:00.000Z"
+    },
+    {
+      "id": "h-broom",
+      "owner": "poet@example.com",
+      "lines": [
+        "autumn leaves gather by the door",
+        "a broom waits",
+        "for someone to begin"
+      ],
+      "season": "autumn",
+      "shareId": null,
+      "pastShareIds": [],
+      "createdAt": "2026-10-28T12:00:00.000Z",
+      "updatedAt": "2026-10-28T12:00:00.000Z"
+    }
+  ]
+}

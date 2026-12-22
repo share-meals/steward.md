@@ -1,0 +1,104 @@
+WEBVTT
+
+STYLE
+::cue {
+  font-size: 75%;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+1
+00:00:00.000 --> 00:00:02.175
+Fixing a line that's too long
+
+2
+00:00:02.635 --> 00:00:04.901
+This haiku is open for editing,
+
+3
+00:00:04.901 --> 00:00:07.752
+and it begins
+"the quiet garden waits".
+
+4
+00:00:07.752 --> 00:00:10.604
+Tap Check 5-7-5,
+under the three lines.
+
+5
+00:00:12.141 --> 00:00:15.023
+An amber box says
+"Line 1 has 6 syllables.
+
+6
+00:00:15.023 --> 00:00:16.944
+A haiku's first line has 5."
+
+7
+00:00:16.944 --> 00:00:20.238
+Check names the line
+that's off and by how much,
+
+8
+00:00:20.238 --> 00:00:22.434
+so you know which one to change.
+
+9
+00:00:22.894 --> 00:00:24.619
+Clear the first line.
+
+10
+00:00:26.202 --> 00:00:29.505
+The first line is empty,
+its count is back to zero,
+
+11
+00:00:29.505 --> 00:00:31.254
+and the amber box has gone.
+
+12
+00:00:31.254 --> 00:00:33.845
+Changing any line
+clears the old result,
+
+13
+00:00:33.845 --> 00:00:37.213
+so it can't describe words
+that are no longer there.
+
+14
+00:00:37.670 --> 00:00:39.770
+Type a shorter first line.
+
+15
+00:00:42.595 --> 00:00:45.358
+The first line reads
+"the quiet garden",
+
+16
+00:00:45.358 --> 00:00:47.845
+and its count says
+5 of 5 syllables.
+
+17
+00:00:48.315 --> 00:00:50.965
+Tap Check 5-7-5 again.
+
+18
+00:00:52.493 --> 00:00:56.743
+The box turns green and says
+"This follows 5-7-5."
+
+19
+00:00:57.198 --> 00:00:58.723
+Tap Save.
+
+20
+00:01:00.255 --> 00:01:04.023
+The haiku on its own screen
+with its new first line,
+
+21
+00:01:04.023 --> 00:01:08.080
+and its badge now says 5-7-5
+where it said Draft before.

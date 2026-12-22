@@ -1,0 +1,38 @@
+{
+  "journey": "04-sharing-a-haiku",
+  "title": "Sharing a haiku",
+  "steps": [
+    {
+      "step": 1,
+      "do": "Tap Share, under the haiku.",
+      "see": null,
+      "why": null,
+      "picture": "04-sharing-a-haiku.guide/04-sharing-a-haiku-0.jpg",
+      "at": 5585
+    },
+    {
+      "step": 1,
+      "do": null,
+      "see": "A Shared panel opens below, saying anyone with the link can read this haiku without signing in. The link is underneath, with Copy, Open, and Stop Sharing buttons.",
+      "why": "Copy puts the link on your clipboard, ready to paste into a message.",
+      "picture": "04-sharing-a-haiku.guide/04-sharing-a-haiku-1.jpg",
+      "at": 25199
+    },
+    {
+      "step": 3,
+      "do": "Tap Open, to see the page other people will see.",
+      "see": null,
+      "why": null,
+      "picture": null,
+      "at": null
+    },
+    {
+      "step": 3,
+      "do": null,
+      "see": "The shared page: the haiku in large type, then its season, Summer, and a note that it was shared from Haiku Organizer. There are no buttons to edit it.",
+      "why": null,
+      "picture": "04-sharing-a-haiku.guide/04-sharing-a-haiku-3.jpg",
+      "at": 34943
+    }
+  ]
+}

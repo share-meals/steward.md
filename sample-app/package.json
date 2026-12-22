@@ -1,0 +1,28 @@
+{
+  "name": "haiku-organizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small app for writing and sharing haiku: the steward.md sample.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "dev": "HAIKU_DEV=1 node server.mjs",
+    "start": "node server.mjs",
+    "journeys:check": "node ../template/check.mjs",
+    "journeys:specs": "node ../template/translate.mjs",
+    "tutorials": "node ../template/build.mjs",
+    "tutorials:voice": "node ../template/voice.mjs",
+    "tutorials:record": "node ../template/record.mjs",
+    "tutorials:render": "node ../template/render.mjs",
+    "tutorials:guide": "node ../template/guide.mjs",
+    "tutorials:publish": "node tools/publish-tutorials.mjs",
+    "test": "cypress run --browser chrome",
+    "test:open": "cypress open --e2e"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "cypress": "16.3.0",
+    "kokoro-js": "1.2.1",
+    "yaml": "^2.6.0"
+  }
+}
