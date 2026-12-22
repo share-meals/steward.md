@@ -38,13 +38,13 @@ writes:
 | Step-by-step guide | `<journey>.guide.json` and images | One step per screen, with a picture of that screen, for a help page or docs site |
 
 <p>
-  <img src="docs/images/haiku-check-tap.jpg" width="280" alt="The New haiku screen with all three lines filled in and the cursor on the Check 5-7-5 button.">
-  <img src="docs/images/haiku-check-result.jpg" width="280" alt="The same screen, with a green box under the button saying This follows 5-7-5.">
+  <img src="docs/images/tutorial-video.png" width="400" alt="A tutorial page titled Fixing a line that's too long. Its video is paused 13 seconds in, on the app's Edit haiku screen, with a caption showing. A closed Transcript section is below it.">
+  <img src="docs/images/tutorial-steps.png" width="359" alt="Further down the same page, under Step by step: two numbered steps, each with its words beside a picture of the screen. Step 1 says to tap Check 5-7-5. Step 2 describes the amber box that appears.">
 </p>
 
-*From the sample app's Writing a haiku guide, where each picture sits
-beside its spoken words: "Tap Check 5-7-5, under the three lines." Then:
-"A green box under the button says 'This follows 5-7-5.'"*
+*A tutorial on the sample app's Help page: the video, with its captions
+and transcript, then the step-by-step guide. All of it was made from
+[one Markdown file](sample-app/journeys/03-fixing-a-line.md).*
 
 ## How it works
 
