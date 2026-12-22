@@ -1,0 +1,23 @@
+# steward.md settings for the haiku organizer.
+# Every setting is described in ../docs/configuration.md.
+
+app:
+  url: http://127.0.0.1:4321
+  viewport: { width: 375, height: 812 }
+  version: ./package.json
+  # A page has drawn once its heading is there.
+  ready: main h1
+
+titleCard:
+  background: "#1e3a8a"
+  text: "#ffffff"
+
+adapters:
+  voice:
+    # Kokoro reads a dash between numbers as "to".
+    pronounce:
+      "5-7-5": five seven five
+
+paths:
+  journeys: ./journeys
+  specs: ./cypress/e2e

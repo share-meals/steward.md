@@ -1,0 +1,32 @@
+{
+  "tutorials": [
+    {
+      "slug": "signing-in",
+      "journey": "01-signing-in",
+      "title": "Signing in to Haiku Organizer",
+      "durationMs": 61367,
+      "steps": 4
+    },
+    {
+      "slug": "writing-a-haiku",
+      "journey": "02-writing-a-haiku",
+      "title": "Writing a haiku",
+      "durationMs": 85100,
+      "steps": 8
+    },
+    {
+      "slug": "fixing-a-line",
+      "journey": "03-fixing-a-line",
+      "title": "Fixing a line that's too long",
+      "durationMs": 69067,
+      "steps": 6
+    },
+    {
+      "slug": "sharing-a-haiku",
+      "journey": "04-sharing-a-haiku",
+      "title": "Sharing a haiku",
+      "durationMs": 35767,
+      "steps": 3
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Sharing a haiku
+
+Tap Share, under the haiku. A Shared panel opens below, saying anyone with the link can read this haiku without signing in. The link is underneath, with Copy, Open, and Stop Sharing buttons. Copy puts the link on your clipboard, ready to paste into a message.
+
+Tap Open, to see the page other people will see. The shared page: the haiku in large type, then its season, Summer, and a note that it was shared from Haiku Organizer. There are no buttons to edit it.

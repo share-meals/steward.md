@@ -1,0 +1,86 @@
+{
+  "journey": "02-writing-a-haiku",
+  "title": "Writing a haiku",
+  "steps": [
+    {
+      "step": 1,
+      "do": "Tap New Haiku, at the top of your list.",
+      "see": null,
+      "why": null,
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-0.jpg",
+      "at": 6212
+    },
+    {
+      "step": 1,
+      "do": null,
+      "see": "The New haiku screen, with three empty lines. Under each is a syllable count that starts at zero.",
+      "why": null,
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-1.jpg",
+      "at": 12986
+    },
+    {
+      "step": 2,
+      "do": "Type your first line.",
+      "see": "The first line reads \"rain on the tin roof\", and the count underneath says 5 of 5 syllables.",
+      "why": null,
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-2.jpg",
+      "at": 24688
+    },
+    {
+      "step": 3,
+      "do": "Type your second line, in the field underneath.",
+      "see": "The second line's count says 7 of 7 syllables.",
+      "why": null,
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-3.jpg",
+      "at": 35502
+    },
+    {
+      "step": 4,
+      "do": "Type your third line.",
+      "see": "The third line's count says 5 of 5 syllables.",
+      "why": null,
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-4.jpg",
+      "at": 49858
+    },
+    {
+      "step": 5,
+      "do": "Tap Check 5-7-5, under the three lines.",
+      "see": null,
+      "why": null,
+      "picture": null,
+      "at": null
+    },
+    {
+      "step": 5,
+      "do": null,
+      "see": "A green box under the button says \"This follows 5-7-5.\"",
+      "why": "Check counts all three lines at once, so you know the whole haiku fits before you save it.",
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-6.jpg",
+      "at": 60165
+    },
+    {
+      "step": 7,
+      "do": "Choose a season from the list under Season.",
+      "see": "The Season picker now reads Summer.",
+      "why": "Haiku traditionally mark the season, and your list can show one season at a time.",
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-7.jpg",
+      "at": 75329
+    },
+    {
+      "step": 8,
+      "do": "Tap Save.",
+      "see": null,
+      "why": null,
+      "picture": null,
+      "at": null
+    },
+    {
+      "step": 8,
+      "do": null,
+      "see": "Your new haiku on a screen of its own, in large type. Under it are a 5-7-5 badge, the word Summer, and Edit and Share buttons.",
+      "why": null,
+      "picture": "02-writing-a-haiku.guide/02-writing-a-haiku-9.jpg",
+      "at": 84286
+    }
+  ]
+}

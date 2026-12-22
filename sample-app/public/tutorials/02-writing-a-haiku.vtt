@@ -1,0 +1,118 @@
+WEBVTT
+
+STYLE
+::cue {
+  font-size: 75%;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+1
+00:00:00.000 --> 00:00:01.725
+Writing a haiku
+
+2
+00:00:02.212 --> 00:00:04.962
+Tap New Haiku,
+at the top of your list.
+
+3
+00:00:06.498 --> 00:00:09.446
+The New haiku screen,
+with three empty lines.
+
+4
+00:00:09.446 --> 00:00:12.786
+Under each is a syllable
+count that starts at zero.
+
+5
+00:00:13.241 --> 00:00:15.041
+Type your first line.
+
+6
+00:00:18.263 --> 00:00:21.273
+The first line reads
+"rain on the tin roof",
+
+7
+00:00:21.273 --> 00:00:24.488
+and the count underneath
+says 5 of 5 syllables.
+
+8
+00:00:24.944 --> 00:00:28.244
+Type your second line,
+in the field underneath.
+
+9
+00:00:31.702 --> 00:00:35.302
+The second line's count
+says 7 of 7 syllables.
+
+10
+00:00:35.757 --> 00:00:37.532
+Type your third line.
+
+11
+00:00:41.153 --> 00:00:44.553
+The third line's count
+says 5 of 5 syllables.
+
+12
+00:00:45.008 --> 00:00:48.608
+Tap Check 5-7-5,
+under the three lines.
+
+13
+00:00:50.140 --> 00:00:53.893
+A green box under the button says
+"This follows 5-7-5."
+
+14
+00:00:53.893 --> 00:00:56.417
+Check counts all
+three lines at once,
+
+15
+00:00:56.417 --> 00:00:59.965
+so you know the whole haiku
+fits before you save it.
+
+16
+00:01:00.425 --> 00:01:03.325
+Choose a season from
+the list under Season.
+
+17
+00:01:04.915 --> 00:01:07.101
+The Season picker
+now reads Summer.
+
+18
+00:01:07.101 --> 00:01:09.350
+Haiku traditionally
+mark the season,
+
+19
+00:01:09.350 --> 00:01:12.098
+and your list can show
+one season at a time.
+
+20
+00:01:12.554 --> 00:01:14.079
+Tap Save.
+
+21
+00:01:15.610 --> 00:01:19.233
+Your new haiku on a screen
+of its own, in large type.
+
+22
+00:01:19.233 --> 00:01:21.079
+Under it are a 5-7-5 badge,
+
+23
+00:01:21.079 --> 00:01:24.086
+the word Summer,
+and Edit and Share buttons.

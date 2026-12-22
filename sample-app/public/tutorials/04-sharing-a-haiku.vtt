@@ -1,0 +1,59 @@
+WEBVTT
+
+STYLE
+::cue {
+  font-size: 75%;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+1
+00:00:00.000 --> 00:00:01.650
+Sharing a haiku
+
+2
+00:00:02.210 --> 00:00:04.335
+Tap Share, under the haiku.
+
+3
+00:00:05.870 --> 00:00:08.730
+A Shared panel opens below,
+saying anyone with
+
+4
+00:00:08.730 --> 00:00:11.714
+the link can read this
+haiku without signing in.
+
+5
+00:00:11.714 --> 00:00:15.817
+The link is underneath, with Copy,
+Open, and Stop Sharing buttons.
+
+6
+00:00:15.817 --> 00:00:18.117
+Copy puts the link
+on your clipboard,
+
+7
+00:00:18.117 --> 00:00:19.982
+ready to paste into a message.
+
+8
+00:00:20.449 --> 00:00:23.949
+Tap Open, to see the page
+other people will see.
+
+9
+00:00:25.482 --> 00:00:29.087
+The shared page: the haiku in
+large type, then its season,
+
+10
+00:00:29.087 --> 00:00:32.754
+Summer, and a note that it was
+shared from Haiku Organizer.
+
+11
+00:00:32.754 --> 00:00:34.743
+There are no buttons to edit it.

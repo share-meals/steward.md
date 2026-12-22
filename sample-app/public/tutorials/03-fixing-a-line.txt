@@ -1,0 +1,11 @@
+Fixing a line that's too long
+
+This haiku is open for editing, and it begins "the quiet garden waits". Tap Check 5-7-5, under the three lines. An amber box says "Line 1 has 6 syllables. A haiku's first line has 5." Check names the line that's off and by how much, so you know which one to change.
+
+Clear the first line. The first line is empty, its count is back to zero, and the amber box has gone. Changing any line clears the old result, so it can't describe words that are no longer there.
+
+Type a shorter first line. The first line reads "the quiet garden", and its count says 5 of 5 syllables.
+
+Tap Check 5-7-5 again. The box turns green and says "This follows 5-7-5."
+
+Tap Save. The haiku on its own screen with its new first line, and its badge now says 5-7-5 where it said Draft before.

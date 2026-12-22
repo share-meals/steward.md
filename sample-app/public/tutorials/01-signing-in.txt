@@ -1,0 +1,11 @@
+Signing in to Haiku Organizer
+
+Open Haiku Organizer. The sign-in screen, with a field for your email, a field for your password, and a Sign In button underneath.
+
+Type your email address into the first field. Your email address appears in the Email field.
+
+Type your password into the field underneath. The password field fills with dots, one for each character you type. Your password never shows on screen, so nobody looking over your shoulder can read it.
+
+Tap Sign In, under the two fields. The Your haikus screen opens, with a New Haiku button beside its heading and a picker for which season to show.
+
+Five haikus in a list, newest first. Each shows its first line, a badge saying whether it follows 5-7-5, and its season. This is where you land every time you sign in.

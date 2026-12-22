@@ -1,0 +1,94 @@
+WEBVTT
+
+STYLE
+::cue {
+  font-size: 75%;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}
+
+1
+00:00:00.000 --> 00:00:02.575
+Signing in to Haiku Organizer
+
+2
+00:00:03.077 --> 00:00:05.352
+Open Haiku Organizer.
+
+3
+00:00:05.809 --> 00:00:08.803
+The sign-in screen,
+with a field for your email,
+
+4
+00:00:08.803 --> 00:00:12.484
+a field for your password,
+and a Sign In button underneath.
+
+5
+00:00:12.940 --> 00:00:15.890
+Type your email address
+into the first field.
+
+6
+00:00:18.785 --> 00:00:22.185
+Your email address appears
+in the Email field.
+
+7
+00:00:22.641 --> 00:00:25.566
+Type your password into
+the field underneath.
+
+8
+00:00:28.378 --> 00:00:30.514
+The password field
+fills with dots,
+
+9
+00:00:30.514 --> 00:00:32.467
+one for each character you type.
+
+10
+00:00:32.467 --> 00:00:34.664
+Your password never
+shows on screen,
+
+11
+00:00:34.664 --> 00:00:37.654
+so nobody looking over
+your shoulder can read it.
+
+12
+00:00:38.111 --> 00:00:40.711
+Tap Sign In, under the two fields.
+
+13
+00:00:42.252 --> 00:00:45.601
+The Your haikus screen opens,
+with a New Haiku button
+
+14
+00:00:45.601 --> 00:00:49.202
+beside its heading and a picker
+for which season to show.
+
+15
+00:00:49.659 --> 00:00:52.008
+Five haikus in a list,
+newest first.
+
+16
+00:00:52.008 --> 00:00:54.684
+Each shows its first line,
+a badge saying
+
+17
+00:00:54.684 --> 00:00:57.360
+whether it follows 5-7-5,
+and its season.
+
+18
+00:00:57.360 --> 00:01:00.362
+This is where you land
+every time you sign in.

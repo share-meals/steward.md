@@ -1,0 +1,70 @@
+{
+  "journey": "03-fixing-a-line",
+  "title": "Fixing a line that's too long",
+  "steps": [
+    {
+      "step": 1,
+      "do": "This haiku is open for editing, and it begins \"the quiet garden waits\". Tap Check 5-7-5, under the three lines.",
+      "see": null,
+      "why": null,
+      "picture": "03-fixing-a-line.guide/03-fixing-a-line-0.jpg",
+      "at": 11854
+    },
+    {
+      "step": 1,
+      "do": null,
+      "see": "An amber box says \"Line 1 has 6 syllables. A haiku's first line has 5.\"",
+      "why": "Check names the line that's off and by how much, so you know which one to change.",
+      "picture": "03-fixing-a-line.guide/03-fixing-a-line-1.jpg",
+      "at": 22634
+    },
+    {
+      "step": 3,
+      "do": "Clear the first line.",
+      "see": "The first line is empty, its count is back to zero, and the amber box has gone.",
+      "why": "Changing any line clears the old result, so it can't describe words that are no longer there.",
+      "picture": "03-fixing-a-line.guide/03-fixing-a-line-2.jpg",
+      "at": 37413
+    },
+    {
+      "step": 4,
+      "do": "Type a shorter first line.",
+      "see": "The first line reads \"the quiet garden\", and its count says 5 of 5 syllables.",
+      "why": null,
+      "picture": "03-fixing-a-line.guide/03-fixing-a-line-3.jpg",
+      "at": 52215
+    },
+    {
+      "step": 6,
+      "do": "Tap Check 5-7-5 again.",
+      "see": null,
+      "why": null,
+      "picture": null,
+      "at": null
+    },
+    {
+      "step": 6,
+      "do": null,
+      "see": "The box turns green and says \"This follows 5-7-5.\"",
+      "why": null,
+      "picture": "03-fixing-a-line.guide/03-fixing-a-line-5.jpg",
+      "at": 59973
+    },
+    {
+      "step": 7,
+      "do": "Tap Save.",
+      "see": null,
+      "why": null,
+      "picture": null,
+      "at": null
+    },
+    {
+      "step": 7,
+      "do": null,
+      "see": "The haiku on its own screen with its new first line, and its badge now says 5-7-5 where it said Draft before.",
+      "why": null,
+      "picture": "03-fixing-a-line.guide/03-fixing-a-line-7.jpg",
+      "at": 68280
+    }
+  ]
+}
