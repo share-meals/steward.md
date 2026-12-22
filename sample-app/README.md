@@ -34,7 +34,8 @@ password `five-seven-five`.
 
 ## The journeys
 
-Seven journeys in [`journeys/`](journeys/): four tutorials and three tests.
+Eight journeys in [`journeys/`](journeys/): four tutorials, three tests,
+and one that a person runs.
 
 | Journey | Type |
 |---|---|
@@ -45,6 +46,7 @@ Seven journeys in [`journeys/`](journeys/): four tutorials and three tests.
 | 05 Stopping sharing | Test |
 | 06 An empty line is refused | Test |
 | 07 Finding help | Test |
+| 08 Hearing the check result | Manual |
 
 With `npm run dev` running in another terminal:
 
@@ -67,6 +69,20 @@ npm test
   until you do.
 - **`npm test`** runs every spec in Chrome, including an accessibility
   check against WCAG 2.1 AA on six screens.
+
+### The manual one
+
+Journey 08 asks whether VoiceOver reads the result of Check aloud, which
+no browser test can hear. With `npm run dev` running in another
+terminal, on a Mac:
+
+```bash
+npm run journeys:manual
+```
+
+It resets the app's data, shows one step at a time, and saves the result
+in `journeys/manual-runs/`. Until someone has run it, the check lists it
+as due.
 
 ## The tutorials
 
@@ -136,11 +152,12 @@ template has no publisher yet.
 | `tools/publish-tutorials.mjs` | Copies the finished tutorials there |
 | `data/seed.json` | One account and five haikus, restored before every journey |
 | `journeys/` | The journeys |
+| `journeys/manual-runs/` | The latest result of each manual journey, once it has been run |
 | `steward.yaml` | The address, screen size, and folders the template reads |
 | `cypress/support/app.js` | This app's own commands: signing in, starting signed in, resetting data |
 | `cypress/e2e/` | The specs, generated from the journeys |
 
-`server.mjs` has 2 routes only the tests use: `/dev/reset` puts the
+`server.mjs` has 2 routes only the journeys use: `/dev/reset` puts the
 data back, and `/dev/sign-in` signs in without a password. They answer
 only when the server is started with `npm run dev` *and* is listening
 on this machine alone.

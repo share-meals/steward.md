@@ -121,6 +121,7 @@ ffmpeg.
    ```json
    "journeys:check": "node steward/check.mjs",
    "journeys:specs": "node steward/translate.mjs",
+   "journeys:manual": "node steward/manual.mjs",
    "tutorials": "node steward/build.mjs"
    ```
 
@@ -299,18 +300,72 @@ then write its spec again.
   header line is one it knows, each tutorial has its title card,
   keywords, and See lines, and the spec still makes the calls its
   journey translates to. It needs no app and no database: it checks the
-  sample's 7 journeys in about 20 ms, and Share Meals' 124 in under a
+  sample's 8 journeys in about 20 ms, and Share Meals' 124 in under a
   second, fast enough for a pre-commit hook.
 - **A journey that fails makes no tutorial.** The recording is the test,
   run slowly, so a step that no longer works stops it.
-- **Manual journeys** (not in the template yet), marked
-  `**Automated:** no`, are walked by a person. steward.md shows each
-  step's Do line in turn and records whether it passed. They're checked
-  like any other journey.
+- **Manual journeys,** marked `**Automated:** no`, are run by a person.
+  See [Running a journey by hand](#running-a-journey-by-hand).
 - **Phone journeys** (not in the template yet), marked
   `**Runs on:** phone`, run on a simulator or emulator.
 
+### Running a journey by hand
+
+A browser can't tell whether a screen reader spoke, or whether a text
+arrived on a phone. A person can, so those journeys are manual. The
+sample's
+[08-hearing-the-check.md](sample-app/journeys/08-hearing-the-check.md)
+asks whether VoiceOver reads a result aloud.
+
+`npm run journeys:manual` lists them, with the ones that are due first,
+then shows one step at a time:
+
+```
+Step 2 of 5
+  Do    Move to the Check 5-7-5 button, press it with Control-Option-Space,
+        and stay on the button.
+  See   Without moving, you hear both problems: line 2 has 0 syllables, and
+        line 3 has 0 syllables.
+
+  Enter: that's what happened   p: something's wrong   b: back   q: quit
+  >
+```
+
+It needs no AI. It prints plain lines rather than redrawing the screen,
+so it works with a screen reader on.
+
+**The result is a small file you commit,** one per journey, in
+`journeys/manual-runs/`. It holds whether the journey passed, when, what
+it was tested with, what went wrong if something did, and a fingerprint
+of each file the journey covers. Quitting partway records nothing.
+
+**The check says when a journey is due again:**
+
+- it has never been run, or its last run found a problem
+- a file on its **Covers** line has changed since it passed
+- the journey itself has changed
+- its last pass is more than 90 days old
+
+Being due doesn't fail the everyday check. Before a release, add
+`--release`, and it does:
+
+```bash
+npm run journeys:check -- --release
+```
+
+If you've looked at what changed and it can't matter, say why instead of
+running the journey again. The reason is saved beside the pass, which
+keeps its original date:
+
+```bash
+npm run journeys:manual -- 08 --not-affected "Only the footer changed"
+```
+
 ## Limitations
+
+- **A manual journey only watches the files it names.** A change
+  anywhere else, or in a browser or a screen reader, doesn't make it
+  due. The 90-day limit is there to catch those.
 
 - **A passing journey doesn't prove the video is current.** The test
   checks that the steps still work, not that the screens still look the
@@ -401,10 +456,11 @@ same pipeline runs today. Nothing is released as a package.
 
 **In this repository:**
 
-- the template: the check, the spec writer, the Cypress steps, and the
-  voice, record, render, and guide stages
-- a sample app with 7 journeys, 4 of them tutorials, which builds all 4
-  tutorials with one command
+- the template: the check, the spec writer, the Cypress steps, the
+  runner for manual journeys, and the voice, record, render, and guide
+  stages
+- a sample app with 8 journeys: 4 tutorials, which build with one
+  command, 3 tests, and 1 manual journey
 
 **In Share Meals:**
 
@@ -413,7 +469,7 @@ same pipeline runs today. Nothing is released as a package.
 - publishing to Directus
 
 **Not in the template yet:** publishing and app versions, audiences,
-manual and phone journeys, native apps, and adapters other than Cypress
+phone journeys, native apps, and adapters other than Cypress
 and Kokoro.
 
 ## License

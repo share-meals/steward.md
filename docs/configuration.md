@@ -23,6 +23,10 @@ adapters:
 paths:
   journeys: ./journeys
   specs: ./cypress/e2e
+
+manual:
+  # Puts the data back before a person runs a manual journey.
+  reset: curl -fsS -X POST http://127.0.0.1:4321/dev/reset
 ```
 
 Only `app.url` and `app.viewport` are required. Everything else has a
@@ -119,7 +123,7 @@ titleCard:
 | `app.url` | none; required | Where your app runs while journeys run |
 | `app.viewport` | none; required | Your app's size in CSS pixels. The render checks that the recording has the same shape. |
 | `app.ready` | `body` | A CSS selector for something that's on the page once it has drawn. Record mode waits for it before taking the title card down, so the video goes from the card straight to a finished screen. |
-| `app.version` | `./package.json` | (not read yet: for publishing) Where the app version for publishing comes from: a `package.json`, or a version written out, such as `2.3.0` |
+| `app.version` | `./package.json` | (so far, only recorded with a manual run) Where the app's version comes from: a `package.json`, or a version written out, such as `2.3.0` |
 | `app.steps` | none | (not read yet: for now, a new phrasing goes in `lib/vocabulary.mjs` and `VOCABULARY.md`) A module that adds your own steps; see [Driver](adapters.md#which-steps-it-runs) |
 | `titleCard.background` | `#1e3a8a` | The card's colour. It can't be black, or the render couldn't tell the card from the leader. |
 | `titleCard.text` | `#ffffff` | The title's colour. It needs a contrast of at least 4.5:1 against the background, the AAA level for text this large. |
@@ -168,6 +172,7 @@ paths:
   journeys: ./journeys
   specs: ./cypress/e2e
   scenarios: ./journeys/data
+  manualRuns: ./journeys/manual-runs
   work: ./.steward/work
   output: ./.steward/output
 ```
@@ -177,6 +182,7 @@ paths:
 | `paths.journeys` | `./journeys` | The journey files |
 | `paths.specs` | `./cypress/e2e` | The Cypress specs written from the journeys, one per journey |
 | `paths.scenarios` | `./journeys/data` | (not read yet) The data files that **Needs** lines name |
+| `paths.manualRuns` | `./journeys/manual-runs` | The latest result of each manual journey, to commit |
 | `paths.work` | `./.steward/work` | Each journey's clips, timings, and raw recording, kept between runs so unchanged lines aren't spoken again |
 | `paths.output` | `./.steward/output` | Finished tutorials, waiting to be published |
 
@@ -211,6 +217,23 @@ Some values aren't settings, on purpose:
 | Video | H.264, quality 26 | In Share Meals, half the size of quality 20, with no visible difference |
 | Audio | mono AAC, 48 kbps | Indistinguishable from higher settings for a single voice |
 | Caption background | 75% opaque | The lightest that keeps captions at 7:1 contrast over a white screen |
+
+## Manual journeys
+
+```yaml
+manual:
+  reset: npm run reset-data
+  dueAfterDays: 90
+```
+
+| Setting | Default | What it does |
+|---|---|---|
+| `manual.reset` | none | A command that puts your app's data back to its starting point. It runs from your project's root before a person starts a manual journey. If it fails, the run stops and nothing is recorded. |
+| `manual.dueAfterDays` | `90` | How many days a pass lasts when nothing the journey covers has changed. `never` turns this off. |
+
+The files a journey covers aren't a setting. They're on its own
+**Covers** line; see
+[Manual journeys](../VOCABULARY.md#manual-journeys).
 
 ## Publishing
 
@@ -253,6 +276,7 @@ reason in [Publisher](adapters.md#publisher).
 | `app.url` | address | none; required | [Your app](#your-app) |
 | `app.viewport` | width and height | none; required | [Your app](#your-app) |
 | `app.ready` | CSS selector | `body` | [Your app](#your-app) |
+| `app.version` | path or version | `./package.json` | [Your app](#your-app) |
 | `titleCard.background` | colour | `#1e3a8a` | [Your app](#your-app) |
 | `titleCard.text` | colour | `#ffffff` | [Your app](#your-app) |
 | `titleCard.font` | font list | `system-ui, sans-serif` | [Your app](#your-app) |
@@ -264,11 +288,14 @@ reason in [Publisher](adapters.md#publisher).
 | `adapters.voice.pronounce` | written → said | none | [Adapters](#adapters) |
 | `paths.journeys` | path | `./journeys` | [Where files go](#where-files-go) |
 | `paths.specs` | path | `./cypress/e2e` | [Where files go](#where-files-go) |
+| `paths.manualRuns` | path | `./journeys/manual-runs` | [Where files go](#where-files-go) |
 | `paths.work` | path | `./.steward/work` | [Where files go](#where-files-go) |
 | `paths.output` | path | `./.steward/output` | [Where files go](#where-files-go) |
 | `recording.typingDelayMs` | milliseconds | `80` | [Recording](#recording) |
 | `recording.pauseAfterClipMs` | milliseconds | `450` | [Recording](#recording) |
 | `recording.longestClipMs` | milliseconds | `35000` | [Recording](#recording) |
+| `manual.reset` | command | none | [Manual journeys](#manual-journeys) |
+| `manual.dueAfterDays` | days, or `never` | `90` | [Manual journeys](#manual-journeys) |
 
 ### Accepted, not read yet
 
@@ -277,7 +304,6 @@ doesn't stop it, but nothing reads them yet.
 
 | Setting | Type | Default | See |
 |---|---|---|---|
-| `app.version` | path or version | `./package.json` | [Your app](#your-app) |
 | `app.steps` | path | none | [Your app](#your-app) |
 | `titleCard.logo` | path | none | [Your app](#your-app) |
 | `adapters.recorder` | adapter | none | [Adapters](#adapters) |

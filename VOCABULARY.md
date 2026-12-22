@@ -30,7 +30,8 @@ A bulleted list under the journey's title.
 | **Renders as tutorial** | `yes` | Makes the journey a tutorial, and turns on the narration rules below. Without it, the journey is only a test and needs no narration. |
 | **Title card** | `Signing in` | The title on the opening card, also spoken as the first line. Required in a tutorial. |
 | **Keywords** | `sign in, log in, password` | Words people would type to find the tutorial: comma-separated, lower case, no repeats. Required in a tutorial. |
-| **Automated** | `no` | Nobody has automated this journey yet, so a person runs it by hand. It's still checked against this file. |
+| **Automated** | `no` | A person runs this journey by hand. See [Manual journeys](#manual-journeys). |
+| **Covers** | `` `src/check.js`, `src/voice/` `` | The files and folders a manual journey tests, from the project's root. When one changes, the journey is due to be run again. Required in a manual journey, and only allowed there. |
 | **Runs on** | `phone` | Runs on a simulator or emulator instead of in a browser. Needed for the phone-only steps. |
 
 ### Where it starts
@@ -229,3 +230,33 @@ Captions turn the audio into text for people who can't hear it. The
 **See:** lines turn the screen into audio for people who can't see it.
 When every change on screen is described, the video needs no separate
 description track (WCAG 1.2.3 and 1.2.5).
+
+## Manual journeys
+
+Some things only a person can judge: whether a screen reader spoke a
+message, or whether a text arrived on a phone. Mark that journey
+`**Automated:** no`. It uses the same steps and the same narration, and
+a person runs it with `manual.mjs`.
+
+```markdown
+- **Automated:** no
+- **Covers:** `public/app.js`, `public/syllables.js`
+
+## Steps
+
+1. Tap `check-haiku`.
+   > **Do:** Press Check 5-7-5, and stay on the button.
+   > **See:** Without moving, you hear "This follows 5-7-5."
+```
+
+- **Every step that changes the screen needs a See: line.** It's the
+  test: the person compares it with what happened.
+- **It needs a Covers: line,** naming files that exist. Nothing can work
+  out which files matter, so whoever writes the journey says.
+- **It can't be a tutorial or take a `[shot]`,** because both come from
+  the automated run.
+- **Anything outside the app goes in the Do: line,** such as turning on
+  a screen reader or picking up a phone. The step itself stays one from
+  the tables above.
+- **Header lines that set up data do nothing here.** `manual.mjs` shows
+  them to the person, who sets it up before starting.
